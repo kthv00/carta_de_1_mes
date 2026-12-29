@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Da Click en el Corazón.</title>
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#ffd1dc,#ffe6f0);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{ text-align:center; }
+
+.heart-wrap{
+    width:220px;
+    margin:auto;
+    cursor:pointer;
+}
+
+svg{ width:100%; }
+
+#fillPath{
+    transition: all 0.2s;
+}
+
+.broken{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-top:40px;
+}
+
+.broken img{
+    width:70px;
+    transition:0.3s;
+}
+
+.joined .left{ transform:translateX(45px); }
+.joined .right{ transform:translateX(-45px); }
+
+
+.letter {
+    position:absolute;
+    width:80%;
+    max-width:400px;
+    background:white;
+    border-radius:20px;
+    padding:20px;
+
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    opacity:0;
+    transition:0.5s;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+
+    max-height:80vh;
+    overflow-y:auto;
+}
+
+.letter.active{
+    transform:translate(-50%,-50%) scale(1);
+    opacity:1;
+}
+
+.letter::-webkit-scrollbar {
+    width:6px;
+}
+
+.letter::-webkit-scrollbar-thumb {
+    background:#ff5c8a;
+    border-radius:10px;
+}
+
+.reset{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:#ff5c8a;
+    color:white;
+}
+
+.notification{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:white;
+    padding:10px 15px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    transform:translateX(150%);
+    transition:0.5s;
+}
+
+.notification.show{ transform:translateX(0); }
+
+.notification button{
+    border:none;
+    background:#ff5c8a;
+    color:white;
+    border-radius:50%;
+    width: 35px;
+    height: 35px;
+    cursor:pointer;
+}
+
+.notification input{
+    width:120px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container" id="game">
+    <div class="heart-wrap" id="pressArea">
+        <svg viewBox="0 0 100 90">
+            <!-- BORDE -->
+            <path d="M50 80 L10 40 A20 20 0 0 1 50 20 A20 20 0 0 1 90 40 Z"
+                  fill="none" stroke="#ff3b7a" stroke-width="4"/>
+
+            <!-- RELLENO -->
+            <clipPath id="clipHeart">
+                <path d="M50 80 L10 40 A20 20 0 0 1 50 20 A20 20 0 0 1 90 40 Z"/>
+            </clipPath>
+
+            <rect id="fillPath" x="0" y="90" width="100" height="90"
+                  fill="#ff3b7a" clip-path="url(#clipHeart)"/>
+        </svg>
+    </div>
+
+    <div class="broken" id="broken">
+        <img src="imagenes/left.png" class="left">
+        <img src="imagenes/right.png" class="right">
+    </div>
+</div>
+
+<div class="letter" id="letter">
+    <h2>1er Mesecito juntas.</h2>
+  <p style="white-space: pre-line;">
+Mi princesitaa, hoy cumplimos nuestro primer mes juntas como noviecitas y, aunque tal vez pueda parecer poco tiempo, para mí ha sido el suficiente para darme cuenta de lo importante que eres en mi vida y de cuánto te amo.
+
+Muchas veces me pongo a pensar en lo bonito que ha sido coincidir contigo, en cómo alguien puede llegar a convertirse en una parte tan especial de tus días sin que siquiera te des cuenta. Y es que, desde que llegaste a mi vida, has conseguido hacer que muchas cosas se sientan diferentes. No tienes idea de lo feliz que me hace poder llamarte mi novia, saber que tengo a alguien como tú a quien contarle mis cosas y con quien compartir hasta los detalles más insignificantes de mi día.
+
+Hay muchísimas cosas de ti que me enamoran, incluso algunas que probablemente para ti sean de lo más normal. Me encanta cuando me mandas audios o mensajes donde me cuentas cómo estuvo tu día, qué hiciste, qué pasó o cualquier cosa que a ti te nace compartir conmigo. Me encanta escucharte hablar sobre las cosas que te gustan, cuando me explicas de que trata algún juego que te encanta con tanta emoción, cuando intentas enseñarme algo nuevo o cuando simplemente decides mandarme un audio cantando. No sé si te das cuenta, pero adoro esos pequeños momentos. Podría pasarme muchísimo tiempo escuchándote hablar de cualquier cosa.
+
+Me gusta conocer tu mundo a través de tus palabras, descubrir tus gustos, tus ocurrencias, tus pensamientos y todas esas pequeñas partes de ti que me permites conocer poco a poco. Me hace sentir muy especial que quieras incluirme en tus días, que tengas ganas de contarme lo que te sucede y que me hagas partícipe de cosas que te emocionan. Quiero que sepas que nunca tienes que pensar que me aburres o que hablas demasiado, porque genuinamente disfruto conocerte de todas esas maneras. Me enamora escucharte ser tú.
+
+También quiero agradecerte por la manera tan bonita en la que me haces sentir amada. Por tus palabras, tus detalles, tus muestras de cariño y por todas esas veces en las que consigues hacerme sentir querida sin siquiera saber cuánto necesitaba escucharte. Adoro que me recuerdes lo mucho que me quieres, que me hagas sentir importante y que no tenga que estar adivinando si realmente soy alguien especial para ti. Contigo he podido experimentar una forma de cariño que me hace sentir tranquila, querida y, sobre todo, elegida.
+
+Y creo que una de las cosas más bonitas que has hecho por mí es hacerme sentir cosas que, sinceramente, creí que no volvería a sentir nunca de nuevo. Hubo un momento en el que pensé que quizá ya no volvería a experimentar esa emoción tan bonita de esperar un mensaje, de sonreír al escuchar una voz, de emocionarme por contarle algo a alguien o de imaginar todos los pequeños momentos que todavía nos quedan por vivir. Pero llegaste tú y, de alguna manera, volví a encontrar esas sensaciones. Me has recordado que todavía puedo ilusionarme, querer con inocencia y permitirme sentir sin tener que esconder todo lo que llevo dentro.
+
+No quiero que pienses que tienes que hacer cosas extraordinarias para hacerme feliz, porque muchas veces son precisamente las cosas más sencillas las que consiguen hacerlo. Un audio tuyo, un mensaje inesperado, un audio donde cantas, alguna tontería que me cuentas o simplemente saber que estás ahí son suficientes para alegrarme el día. Me haces feliz siendo tú, con todas tus ocurrencias, tus gustos, tus pequeñas manías y esa manera que es tan tuya de demostrarme cariño.
+
+Quiero que también sepas que me interesa conocer todas tus versiones. Quiero escucharte cuando estés emocionada por algo, cuando tengas muchísimas cosas que contarme, cuando descubras algo nuevo o cuando simplemente necesites hablar de cualquier tontería. Pero también quiero estar cuando tengas días difíciles, cuando las cosas no salgan como esperabas o cuando no encuentres las palabras para explicar lo que sientes. No tienes que demostrarme que siempre estás bien para merecer mi cariño. Quiero que puedas sentirte tan querida en tus días buenos como en aquellos en los que todo parece un poco más complicado.
+
+Espero que nunca llegues a dudar de lo mucho que te amo, de lo importante que eres para mí y de todas las ganas que tengo de seguir conociéndote. Sé que ambas tenemos nuestras inseguridades, nuestros pensamientos y nuestros días complicados, pero me gustaría que siempre pudiéramos encontrar la manera de hablarnos, comprendernos y cuidarnos. No espero que seamos perfectas, solamente quiero que podamos ser nosotras mismas y que nunca perdamos las ganas de seguir construyendo algo bonito.
+
+Sé que apenas llevamos un mes y que todavía nos falta muchísimo por vivir. Nos quedan conversaciones interminables, canciones por compartir, juegos que tendrás que explicarme, audios cantando que seguramente escucharé más de una vez y muchísimos días en los que espero poder seguir diciéndote cuánto te amo. Quiero conocer cada vez más de ti, descubrir nuevas cosas que me enamoren aún más de ti y crear recuerdos que algún día podamos mirar con muchísimo cariño.
+
+No sé cómo explicarte lo agradecida que estoy por tenerte en mi vida. A veces las palabras se me quedan cortas para expresar todo lo que siento, pero quiero aprovechar esta pequeña fecha para recordarte que eres alguien verdaderamente especial para mí. Me alegra muchísimo que seas tú, que hayamos coincidido y que hoy podamos celebrar nuestro primer mes juntas.
+
+Gracias por quererme de la manera en que lo haces, por hacerme sentir tan amada, por tu paciencia, por tu ternura y por dejarme formar parte de tu vida. Gracias por cada mensaje, cada audio, cada canción, cada explicación de lo que te gusta y cada pedacito de tu día que decides compartir conmigo. Quizá no siempre sepa expresarte lo mucho que significan para mí, pero créeme que atesoro cada uno de esos detalles.
+
+Y si hay algo que quiero que te lleves de esta carta es que me encanta tenerte en mi vida. Me encanta que seas mi novia, me encanta poder quererte y me encanta descubrir todos los días nuevas razones para hacerlo.
+
+Feliz primer mes, mi princesita. Espero que este sea solamente el primero de muchísimos meses juntas, de muchísimas cartas y de muchos recuerdos lindos que nos quedan por hacer.
+
+Te amo muchísimo, Renii. Más de lo que a veces consigo poner en palabras. ♡
+
+Con muchísimo amor, Lynn.
+</p>
+    <button class="reset" onclick="resetAll()">Start Over</button>
+</div>
+
+<div class="notification" id="notif">
+    <button onclick="toggleMusic()">⏸️</button>
+    <input type="range" id="progressBar" value="0">
+    <span>For you. ♡</span>
+</div>
+
+<audio id="musica" src="musica/INAROW62.mp3"></audio>
+
+<script>
+let progress = 0;
+let interval;
+
+const area = document.getElementById('pressArea');
+const fill = document.getElementById('fillPath');
+const music = document.getElementById('musica');
+const progressBar = document.getElementById('progressBar');
+
+area.addEventListener('mousedown', start);
+area.addEventListener('touchstart', start);
+area.addEventListener('mouseup', stop);
+area.addEventListener('mouseleave', stop);
+area.addEventListener('touchend', stop);
+
+function start(){
+    interval = setInterval(()=>{
+        progress += 2;
+        if(progress > 100) progress = 100;
+
+        fill.setAttribute('y', 90 - (progress * 0.9));
+
+        if(progress > 80){
+            document.getElementById('broken').classList.add('joined');
+        }
+
+        if(progress === 100){
+            clearInterval(interval);
+            showLetter();
+        }
+    },50);
+}
+
+function stop(){
+    clearInterval(interval);
+
+    let back = setInterval(()=>{
+        progress -= 3;
+        if(progress < 0) progress = 0;
+
+        fill.setAttribute('y', 90 - (progress * 0.9));
+
+        if(progress < 80){
+            document.getElementById('broken').classList.remove('joined');
+        }
+
+        if(progress === 0){ clearInterval(back); }
+    },30);
+}
+
+function showLetter(){
+    document.getElementById('game').style.display = 'none';
+    document.getElementById('letter').classList.add('active');
+
+    music.currentTime = 0;
+    music.play();
+
+    setTimeout(()=>{
+        document.getElementById('notif').classList.add('show');
+    },500);
+}
+
+function toggleMusic(){
+    const btn = document.querySelector('.notification button');
+    if(music.paused){
+        music.play();
+        if(btn) btn.textContent = '⏸️';
+    } else {
+        music.pause();
+        if(btn) btn.textContent = '▶️';
+    }
+}
+
+music.addEventListener('timeupdate', ()=>{    
+    if (!isFinite(music.duration) || music.duration === 0) return;
+    progressBar.value = (music.currentTime / music.duration) * 100;
+});
+
+progressBar.addEventListener('input', ()=>{
+    if (!isFinite(music.duration) || music.duration === 0) return;
+    music.currentTime = (progressBar.value / 100) * music.duration;
+});
+
+function resetAll(){
+    progress = 0;
+    fill.setAttribute('y', 90);
+    document.getElementById('letter').classList.remove('active');
+    document.getElementById('notif').classList.remove('show');
+    document.getElementById('game').style.display = 'block';
+    music.pause();
+    music.currentTime = 0;
+}
+</script>
+
+</body>
+</html>
